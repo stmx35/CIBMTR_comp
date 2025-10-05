@@ -1,0 +1,45 @@
+hydra:
+  job:
+    name: train
+    chdir: true
+  run:
+    dir: ${dir.output_dir}/${exp_name}
+  sweeper:
+    direction: maximize
+    study_name: ${exp_name}
+    storage: null
+    n_trials: 20
+    n_jobs: 1
+    sampler:
+      seed: 123
+    params:
+      trainer.embedding_dim: range(16, 32)
+      trainer.projection_dim: range(56, 124)
+      trainer.hidden_dim: range(14, 64)
+  
+
+
+defaults:
+  - override hydra/sweeper: optuna
+
+dir:
+  output_dir: ./output
+  data_dir: C:\Users\nori\work\equity\data\equity-post-HCT-survival-predictions
+
+exp_name: 0304_gnn_1
+project_name: CIBMTR
+task_name: ${exp_name}
+
+trainer:
+  epochs: 60
+  swa_lr: 1e-5
+  is_use_aux_loss: True
+  is_use_cos_loss: False
+  is_use_naf_loss: False
+  is_use_kmf_loss: False
+  is_use_kmf_by_race_loss: False
+  is_use_naf_by_race_loss: False
+  is_use_yunbase_loss: False
+  embedding_dim: 16
+  projection_dim: 112
+  hidden_dim: 56

@@ -1,0 +1,30 @@
+version: "3"
+services:
+  CIBMTR:
+    image: CIBMTR:latest
+    tty: true
+    stdin_open: true
+    build:
+      context: .
+    runtime: nvidia
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    environment:
+      CLEARML_API_ACCESS_KEY: ${CLEARML_API_ACCESS_KEY}
+      CLEARML_API_SECRET_KEY: ${CLEARML_API_SECRET_KEY}
+      CLEARML_WEB_HOST: ${CLEARML_WEB_HOST}
+      CLEARML_API_HOST: ${CLEARML_API_HOST}
+      CLEARML_FILES_HOST: ${CLEARML_FILES_HOST}
+    volumes:
+      - ./:/workspace
+    working_dir: /workspace
+    shm_size: '16gb'  # 共有メモリのサイズを16GBに設定
+    # ports:
+    #   - "8888:8888"
+    # command: >
+    #   bash -c "jupyter notebook --ip=0.0.0.0 --port=8888 --no-browser --allow-root"
